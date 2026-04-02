@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amro Alzuber — CV & Technical Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f1a;--surface:#111827;--surface2:#1a2235;--surface3:#222d42;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e2e8f0;--muted:#7a8ba0;
+  --blue:#3b82f6;--teal:#14b8a6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--purple:#8b5cf6;
+  --blue-dim:rgba(59,130,246,0.12);--teal-dim:rgba(20,184,166,0.12);
+  --amber-dim:rgba(245,158,11,0.12);--green-dim:rgba(16,185,129,0.12);
+  --purple-dim:rgba(139,92,246,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;min-height:100vh;}
+html[lang="ar"] body{font-family:'Cairo',sans-serif;}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .section-title{font-family:'Cairo',sans-serif!important;}
+::-webkit-scrollbar{width:5px;} ::-webkit-scrollbar-track{background:var(--bg);} ::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px;}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(11,15,26,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nav-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--teal);}
+html[lang="ar"] .nav-logo{font-family:'Cairo',sans-serif;}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;}
+.nav-link{padding:6px 14px;font-size:12px;border-radius:20px;border:1px solid var(--border2);color:var(--muted);text-decoration:none;transition:all .2s;white-space:nowrap;cursor:pointer;}
+.nav-link:hover{color:var(--text);border-color:var(--teal);}
+.nav-link.active{background:var(--teal-dim);color:var(--teal);border-color:var(--teal);}
+.lang-btn{padding:8px 18px;font-size:12px;font-weight:700;border-radius:8px;border:1px solid var(--purple);background:var(--purple-dim);color:#a78bfa;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:inherit;}
+.lang-btn:hover{background:rgba(139,92,246,0.25);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 40px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(20,184,166,0.08),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(59,130,246,0.06),transparent 50%);pointer-events:none;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;width:100%;}
+html[lang="ar"] .hero-grid{direction:rtl;}
+.hero-eyebrow{font-size:11px;letter-spacing:4px;color:var(--teal);text-transform:uppercase;margin-bottom:16px;font-family:'DM Mono',monospace;}
+html[lang="ar"] .hero-eyebrow{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:13px;}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(36px,5vw,58px);font-weight:800;line-height:1.1;margin-bottom:12px;background:linear-gradient(135deg,#fff 40%,var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+html[lang="ar"] .hero-name{font-family:'Cairo',sans-serif;}
+.hero-title{font-size:17px;color:var(--teal);margin-bottom:20px;letter-spacing:1px;}
+html[lang="ar"] .hero-title{letter-spacing:0;}
+.hero-bio{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:32px;}
+.hero-contact{display:flex;flex-direction:column;gap:8px;margin-bottom:32px;}
+.contact-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);}
+.contact-item .ci-icon{font-size:15px;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;}
+html[lang="ar"] .hero-tags{justify-content:flex-end;}
+.tag{padding:5px 14px;border-radius:20px;border:1px solid var(--border2);font-size:12px;color:var(--muted);}
+.tag.blue{border-color:rgba(59,130,246,0.4);color:#60a5fa;background:var(--blue-dim);}
+.tag.teal{border-color:rgba(20,184,166,0.4);color:#2dd4bf;background:var(--teal-dim);}
+.tag.amber{border-color:rgba(245,158,11,0.4);color:#fcd34d;background:var(--amber-dim);}
+
+/* CV CARD in hero */
+.cv-card{background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:32px;position:relative;overflow:hidden;}
+.cv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--purple));}
+.cv-section-mini{margin-bottom:20px;}
+.cv-section-mini:last-child{margin-bottom:0;}
+.cv-mini-title{font-size:9px;letter-spacing:3px;color:var(--teal);text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:8px;}
+html[lang="ar"] .cv-mini-title{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:11px;}
+.cv-mini-item{font-size:12px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;}
+.cv-mini-item:last-child{border:none;}
+.cv-mini-item .job{color:var(--text);font-weight:500;}
+.cv-mini-item .yr{color:var(--teal);font-size:11px;font-family:'DM Mono',monospace;flex-shrink:0;}
+
+/* ── SECTIONS ── */
+.page-section{padding:80px 40px;max-width:1200px;margin:0 auto;}
+.section-eyebrow{font-size:10px;letter-spacing:4px;color:var(--teal);text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:10px;}
+html[lang="ar"] .section-eyebrow{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:12px;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3vw,38px);font-weight:800;margin-bottom:16px;color:#fff;}
+html[lang="ar"] .section-title{font-family:'Cairo',sans-serif;}
+.section-sub{color:var(--muted);font-size:14px;max-width:640px;margin-bottom:48px;line-height:1.8;}
+.section-divider{height:3px;width:60px;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:2px;margin-bottom:48px;}
+html[lang="ar"] .section-divider{margin-left:auto;}
+
+/* ── INTERVIEW Q&A ── */
+.qa-grid{display:grid;gap:16px;}
+.qa-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .3s;}
+.qa-card:hover{border-color:var(--border2);}
+.qa-card.open{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 8px 32px rgba(0,0,0,.3);}
+.qa-header{padding:20px 24px;cursor:pointer;display:flex;align-items:flex-start;gap:14px;user-select:none;}
+html[lang="ar"] .qa-header{flex-direction:row-reverse;}
+.qa-q-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--teal);background:var(--teal-dim);padding:4px 10px;border-radius:20px;flex-shrink:0;white-space:nowrap;}
+html[lang="ar"] .qa-q-num{font-family:'Cairo',sans-serif;}
+.qa-q-text{font-size:14px;font-weight:500;color:var(--text);flex:1;line-height:1.5;}
+.qa-arrow{width:22px;height:22px;border:1px solid var(--border2);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);font-size:11px;transition:all .25s;}
+.qa-card.open .qa-arrow{background:var(--teal-dim);border-color:var(--teal);color:var(--teal);transform:rotate(90deg);}
+html[lang="ar"] .qa-card.open .qa-arrow{transform:rotate(-90deg);}
+.qa-body{display:none;padding:0 24px 24px;}
+.qa-card.open .qa-body{display:block;}
+.qa-answer{font-size:13px;color:var(--muted);line-height:1.8;background:var(--surface2);border-radius:10px;padding:18px;border-left:3px solid var(--teal);}
+html[lang="ar"] .qa-answer{border-left:none;border-right:3px solid var(--teal);}
+.qa-tip{margin-top:12px;padding:12px 16px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px;font-size:12px;color:#fcd34d;}
+
+/* ── SKILL CARDS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all .3s;position:relative;overflow:hidden;}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--skill-color,var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.skill-card:hover::before{transform:scaleX(1);}
+.skill-card:hover{border-color:rgba(255,255,255,.15);transform:translateY(-3px);}
+.skill-icon{font-size:28px;margin-bottom:12px;}
+.skill-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:8px;}
+.skill-desc{font-size:12px;color:var(--muted);line-height:1.7;}
+
+/* ── DEVICE SECTIONS ── */
+.device-section{margin-bottom:80px;}
+.device-header{display:flex;align-items:center;gap:16px;margin-bottom:32px;}
+html[lang="ar"] .device-header{flex-direction:row-reverse;}
+.device-badge{padding:6px 16px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+html[lang="ar"] .device-badge{letter-spacing:0;font-size:12px;}
+.device-title-wrap h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff;}
+html[lang="ar"] .device-title-wrap h3{font-family:'Cairo',sans-serif;}
+.device-title-wrap p{font-size:12px;color:var(--muted);margin-top:3px;}
+
+.device-main{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin-bottom:32px;}
+@media(max-width:768px){.device-main{grid-template-columns:1fr;}}
+html[lang="ar"] .device-main{direction:rtl;}
+
+.device-img-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--border2);background:var(--surface);position:relative;}
+.device-img-wrap img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .5s;}
+.device-img-wrap:hover img{transform:scale(1.04);}
+.device-img-caption{padding:12px 16px;font-size:11px;color:var(--muted);background:var(--surface2);}
+
+/* STEPS */
+.steps-list{display:flex;flex-direction:column;gap:12px;}
+.step-item{display:flex;align-items:flex-start;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;}
+html[lang="ar"] .step-item{flex-direction:row-reverse;}
+.step-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;flex-shrink:0;background:var(--step-color,var(--teal-dim));color:var(--step-text,var(--teal));}
+html[lang="ar"] .step-num{font-family:'Cairo',sans-serif;}
+.step-content{}
+.step-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px;}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* SPECS TABLE */
+.specs-table{width:100%;border-collapse:collapse;font-size:13px;}
+.specs-table th{background:var(--surface2);color:var(--teal);font-weight:600;padding:10px 14px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+html[lang="ar"] .specs-table th{text-align:right;letter-spacing:0;}
+.specs-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);}
+.specs-table td:first-child{color:var(--text);font-weight:500;}
+.specs-table tr:last-child td{border-bottom:none;}
+.specs-table tr:hover td{background:rgba(255,255,255,.02);}
+
+/* DEVICE INLINE DIAGRAM */
+.diagram-wrap{background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:24px;margin-top:20px;text-align:center;}
+.diagram-title{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;font-family:'DM Mono',monospace;}
+html[lang="ar"] .diagram-title{font-family:'Cairo',sans-serif;letter-spacing:0;}
+
+/* TABS */
+.tab-bar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px;}
+.tab-btn{padding:8px 18px;border-radius:8px;border:none;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;}
+.tab-btn.active{background:var(--teal-dim);color:var(--teal);font-weight:600;}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+/* TROUBLE SHOOTING */
+.trouble-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:640px){.trouble-grid{grid-template-columns:1fr;}}
+.trouble-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.trouble-problem{font-size:11px;color:var(--amber);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+html[lang="ar"] .trouble-problem{letter-spacing:0;}
+.trouble-q{font-size:13px;color:var(--text);margin-bottom:10px;font-weight:500;}
+.trouble-sol-label{font-size:11px;color:var(--green);font-weight:600;margin-bottom:5px;}
+.trouble-s{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:32px;}
+html[lang="ar"] .timeline{padding-left:0;padding-right:32px;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--teal),transparent);}
+html[lang="ar"] .timeline::before{left:auto;right:0;}
+.tl-item{position:relative;margin-bottom:36px;}
+.tl-dot{position:absolute;left:-38px;top:4px;width:12px;height:12px;background:var(--teal);border-radius:50%;box-shadow:0 0 10px var(--teal);}
+html[lang="ar"] .tl-dot{left:auto;right:-38px;}
+.tl-date{font-size:11px;color:var(--teal);letter-spacing:1px;font-family:'DM Mono',monospace;margin-bottom:4px;}
+html[lang="ar"] .tl-date{font-family:'Cairo',sans-serif;letter-spacing:0;}
+.tl-role{font-size:15px;font-weight:600;color:#fff;margin-bottom:2px;}
+.tl-company{font-size:13px;color:var(--muted);margin-bottom:10px;}
+.tl-bullets{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.tl-bullets li{font-size:13px;color:var(--muted);padding-left:16px;position:relative;line-height:1.6;}
+.tl-bullets li::before{content:'▸';position:absolute;left:0;color:var(--teal);font-size:10px;top:4px;}
+html[lang="ar"] .tl-bullets li{padding-left:0;padding-right:16px;}
+html[lang="ar"] .tl-bullets li::before{left:auto;right:0;}
+
+/* FOOTER */
+footer{text-align:center;padding:40px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;}
+footer span{color:var(--teal);}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav{padding:12px 20px;}
+  .nav-links{display:none;}
+  .hero{padding:100px 20px 60px;}
+  .hero-grid{grid-template-columns:1fr;}
+  .page-section{padding:60px 20px;}
+  .device-main{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .hero-name{font-size:30px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo" data-en="A. ALZUBER" data-ar="ع. الزبير">A. ALZUBER</div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="scrollTo('hero')" data-en="Home" data-ar="الرئيسية">Home</a>
+    <a class="nav-link" onclick="scrollTo('interview')" data-en="Interview Prep" data-ar="تحضير المقابلة">Interview Prep</a>
+    <a class="nav-link" onclick="scrollTo('skills')" data-en="Skills" data-ar="المهارات">Skills</a>
+    <a class="nav-link" onclick="scrollTo('experience')" data-en="Experience" data-ar="الخبرة">Experience</a>
+    <a class="nav-link" onclick="scrollTo('cctv')" data-en="CCTV" data-ar="الكاميرات">CCTV</a>
+    <a class="nav-link" onclick="scrollTo('access')" data-en="Access Control" data-ar="التحكم بالدخول">Access Control</a>
+    <a class="nav-link" onclick="scrollTo('attendance')" data-en="Attendance" data-ar="الحضور">Attendance</a>
+    <a class="nav-link" onclick="scrollTo('network')" data-en="Networking" data-ar="الشبكات">Networking</a>
+    <a class="nav-link" onclick="scrollTo('fiber')" data-en="Fiber/Wireless" data-ar="الألياف">Fiber/Wireless</a>
+  </div>
+  <button class="lang-btn" onclick="toggleLang()"><span id="lang-label">🌐 العربية</span></button>
+</nav>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section id="hero" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow" data-en="// IT Networking Engineer & Technical Sales" data-ar="// مهندس شبكات تقنية المعلومات والمبيعات التقنية">// IT Networking Engineer & Technical Sales</div>
+      <h1 class="hero-name" data-en="Amro Mohamed Alzuber" data-ar="عمرو محمد الزبير">Amro Mohamed Alzuber</h1>
+      <div class="hero-title" data-en="IT Networking | Low Current Systems | Technical Sales" data-ar="شبكات تقنية المعلومات | الأنظمة ذات التيار المنخفض | المبيعات التقنية">IT Networking | Low Current Systems | Technical Sales</div>
+      <p class="hero-bio" data-en="Results-oriented IT professional with hands-on experience in network infrastructure, CCTV, access control, attendance systems, wireless and fiber optic solutions. Proven ability to calculate project requirements, communicate technical solutions, and support the full sales cycle." data-ar="محترف تقنية معلومات موجه نحو النتائج مع خبرة عملية في البنية التحتية للشبكات وكاميرات المراقبة والتحكم بالدخول وأنظمة الحضور والحلول اللاسلكية والألياف الضوئية. قدرة مثبتة على حساب متطلبات المشاريع وإيصال الحلول التقنية ودعم دورة المبيعات الكاملة.">Results-oriented IT professional with hands-on experience in network infrastructure, CCTV, access control, attendance systems, wireless and fiber optic solutions. Proven ability to calculate project requirements, communicate technical solutions, and support the full sales cycle.</p>
+      <div class="hero-contact">
+        <div class="contact-item"><span class="ci-icon">📍</span> <span data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</span></div>
+        <div class="contact-item"><span class="ci-icon">📞</span> <span>+966 50 173 6052</span></div>
+        <div class="contact-item"><span class="ci-icon">✉</span> <span>amroomohamed282@gmail.com</span></div>
+      </div>
+      <div class="hero-tags">
+        <span class="tag teal">CCNA In Progress</span>
+        <span class="tag blue">Cisco Packet Tracer</span>
+        <span class="tag amber">Project BOQ</span>
+        <span class="tag teal">CCTV / IP Cameras</span>
+        <span class="tag blue">Access Control</span>
+        <span class="tag amber">Fiber Optic</span>
+      </div>
+    </div>
+    <div class="cv-card">
+      <div class="cv-section-mini">
+        <div class="cv-mini-title" data-en="// Experience" data-ar="// الخبرة">// Experience</div>
+        <div class="cv-mini-item"><span class="job" data-en="IT & Networking Support Engineer" data-ar="مهندس دعم شبكات تقنية المعلومات">IT & Networking Support Engineer</span><span class="yr">2024–25</span></div>
+        <div class="cv-mini-item"><span class="job" data-en="Wireless Fiber Installation Engineer" data-ar="مهندس تركيب ألياف لاسلكية">Wireless Fiber Installation Engineer</span><span class="yr">2023</span></div>
+        <div class="cv-mini-item"><span class="job" data-en="Sales Manager" data-ar="مدير مبيعات">Sales Manager</span><span class="yr">2022</span></div>
+      </div>
+      <div class="cv-section-mini">
+        <div class="cv-mini-title" data-en="// Top Skills" data-ar="// أبرز المهارات">// Top Skills</div>
+        <div class="cv-mini-item"><span class="job">TCP/IP · VLANs · DHCP · DNS</span><span class="yr" style="color:#3b82f6">Network</span></div>
+        <div class="cv-mini-item"><span class="job" data-en="CCTV · Access Control · Attendance" data-ar="كاميرات · تحكم دخول · حضور">CCTV · Access Control · Attendance</span><span class="yr" style="color:#10b981">LCS</span></div>
+        <div class="cv-mini-item"><span class="job" data-en="Fiber Optic · Wireless Antennas" data-ar="ألياف ضوئية · هوائيات لاسلكية">Fiber Optic · Wireless Antennas</span><span class="yr" style="color:#f59e0b">Fiber</span></div>
+        <div class="cv-mini-item"><span class="job" data-en="BOQ · Technical Proposals" data-ar="قائمة المواد · العروض التقنية">BOQ · Technical Proposals</span><span class="yr" style="color:#8b5cf6">Sales</span></div>
+      </div>
+      <div class="cv-section-mini">
+        <div class="cv-mini-title" data-en="// Certifications" data-ar="// الشهادات">// Certifications</div>
+        <div class="cv-mini-item"><span class="job">CCNA 200-301</span><span class="yr" style="color:#f59e0b" data-en="In Progress" data-ar="جارٍ">In Progress</span></div>
+        <div class="cv-mini-item"><span class="job">B.Sc. Information Technology</span><span class="yr">2021</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ INTERVIEW PREP ════════════════════ -->
+<section id="interview" class="page-section">
+  <div class="section-eyebrow" data-en="// Job Interview Preparation" data-ar="// التحضير لمقابلة العمل">// Job Interview Preparation</div>
+  <h2 class="section-title" data-en="How to Answer Any Interview Question" data-ar="كيف تجيب على أي سؤال في المقابلة">How to Answer Any Interview Question</h2>
+  <div class="section-divider"></div>
+  <p class="section-sub" data-en="Study each question carefully. The ideal answer is shown — memorize the key points, then say them in your own words naturally." data-ar="ادرس كل سؤال بعناية. الإجابة المثالية معروضة — احفظ النقاط الرئيسية ثم قلها بأسلوبك الطبيعي.">Study each question carefully. The ideal answer is shown — memorize the key points, then say them in your own words naturally.</p>
+
+  <div class="qa-grid" id="qa-container"></div>
+</section>
+
+<!-- ════════════════════ SKILLS ════════════════════ -->
+<section id="skills" class="page-section" style="background:var(--surface);margin:0;max-width:100%;padding:80px 40px;">
+  <div style="max-width:1200px;margin:0 auto;">
+  <div class="section-eyebrow" data-en="// Core Competencies" data-ar="// الكفاءات الأساسية">// Core Competencies</div>
+  <h2 class="section-title" data-en="Skills Explained" data-ar="شرح المهارات">Skills Explained</h2>
+  <div class="section-divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card" style="--skill-color:#14b8a6">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name" data-en="Networking Fundamentals" data-ar="أساسيات الشبكات">Networking Fundamentals</div>
+      <div class="skill-desc" data-en="TCP/IP addressing, subnetting, VLAN configuration on Cisco switches, DHCP server setup, DNS configuration, routing protocols. Used Cisco Packet Tracer for lab simulations and hands-on configuration of real switches and routers." data-ar="عنونة TCP/IP، تقسيم الشبكات، تهيئة VLAN على مفاتيح Cisco، إعداد خادم DHCP، تهيئة DNS، بروتوكولات التوجيه. استخدام Cisco Packet Tracer لمحاكاة المختبرات والتهيئة العملية للمفاتيح والموجهات الحقيقية.">TCP/IP addressing, subnetting, VLAN configuration on Cisco switches, DHCP server setup, DNS configuration, routing protocols. Used Cisco Packet Tracer for lab simulations and hands-on configuration of real switches and routers.</div>
+    </div>
+    <div class="skill-card" style="--skill-color:#3b82f6">
+      <div class="skill-icon">📷</div>
+      <div class="skill-name" data-en="CCTV Systems (IP & Analog HD)" data-ar="أنظمة كاميرات المراقبة (IP وتناظرية)">CCTV Systems (IP & Analog HD)</div>
+      <div class="skill-desc" data-en="Installation of IP cameras (Hikvision, Dahua) and analog HD (AHD/TVI). NVR/DVR configuration, PoE switch setup, storage calculation (H.265 vs H.264), ONVIF protocol, RTSP streaming, camera angle/lens selection, IR illumination, and WDR settings." data-ar="تركيب كاميرات IP (Hikvision، Dahua) والتناظرية عالية الدقة (AHD/TVI). تهيئة NVR/DVR، إعداد مفاتيح PoE، حساب التخزين (H.265 مقابل H.264)، بروتوكول ONVIF، بث RTSP، اختيار زاوية الكاميرا/العدسة، إضاءة IR، وإعدادات WDR.">Installation of IP cameras (Hikvision, Dahua) and analog HD (AHD/TVI). NVR/DVR configuration, PoE switch setup, storage calculation, ONVIF protocol, RTSP streaming, camera angle/lens selection.</div>
+    </div>
+    <div class="skill-card" style="--skill-color:#f59e0b">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-name" data-en="Access Control Systems" data-ar="أنظمة التحكم بالدخول">Access Control Systems</div>
+      <div class="skill-desc" data-en="Installation and wiring of card readers, Wiegand/OSDP protocols, access controllers (HID, ZKTeco), mag-lock and electric strike installation, fail-safe vs fail-secure, anti-passback configuration, fire alarm integration, cabling topology design." data-ar="تركيب وتوصيل قارئات البطاقات، بروتوكولات Wiegand/OSDP، وحدات التحكم (HID، ZKTeco)، تركيب الأقفال المغناطيسية واللواقط الكهربائية، Fail-Safe مقابل Fail-Secure، تهيئة Anti-Passback، تكامل إنذار الحريق، تصميم طبولوجيا الكابلات.">Installation of card readers, Wiegand/OSDP protocols, access controllers, mag-lock and electric strike installation, fail-safe vs fail-secure, anti-passback, fire alarm integration.</div>
+    </div>
+    <div class="skill-card" style="--skill-color:#8b5cf6">
+      <div class="skill-icon">👆</div>
+      <div class="skill-name" data-en="Attendance & Fingerprint Systems" data-ar="أنظمة الحضور والبصمة">Attendance & Fingerprint Systems</div>
+      <div class="skill-desc" data-en="Installation of biometric terminals (ZKTeco), face recognition setup, fingerprint enrollment, 1:1 vs 1:N identification, HR software integration, NTP time sync, PDPL compliance knowledge, high-traffic throughput solutions." data-ar="تركيب الأجهزة البيومترية (ZKTeco)، إعداد التعرف على الوجه، تسجيل البصمات، التعريف 1:1 مقابل 1:N، تكامل برامج الموارد البشرية، مزامنة وقت NTP، معرفة امتثال PDPL، حلول الإنتاجية العالية للحركة.">Installation of biometric terminals, face recognition, fingerprint enrollment, 1:1 vs 1:N identification, HR software integration, NTP sync, high-traffic throughput solutions.</div>
+    </div>
+    <div class="skill-card" style="--skill-color:#10b981">
+      <div class="skill-icon">📡</div>
+      <div class="skill-name" data-en="Wireless & Fiber Optic" data-ar="الشبكات اللاسلكية والألياف الضوئية">Wireless & Fiber Optic</div>
+      <div class="skill-desc" data-en="Alignment and installation of wireless fiber antennas, point-to-point links (Ubiquiti AirMAX), single-mode and multi-mode fiber basics, ODF termination, troubleshooting connectivity issues, signal testing and optimization." data-ar="محاذاة وتركيب هوائيات الألياف اللاسلكية، وصلات نقطة إلى نقطة (Ubiquiti AirMAX)، أساسيات الألياف أحادية الوضع ومتعددة الوضع، إنهاء ODF، استكشاف مشاكل الاتصال، اختبار الإشارة وتحسينها.">Alignment of wireless fiber antennas, point-to-point links (Ubiquiti AirMAX), single-mode and multi-mode fiber, ODF termination, signal testing and optimization.</div>
+    </div>
+    <div class="skill-card" style="--skill-color:#ef4444">
+      <div class="skill-icon">📋</div>
+      <div class="skill-name" data-en="Project Requirements Calculation & BOQ" data-ar="حساب متطلبات المشاريع وقائمة المواد">Project Requirements Calculation & BOQ</div>
+      <div class="skill-desc" data-en="Calculate cable quantities, PoE budgets, storage sizing (TB), power supply sizing, BOQ documentation, technical proposal preparation, client quotations. Can size a full security system project from floor plan to final costing." data-ar="حساب كميات الكابلات، ميزانيات PoE، حجم التخزين (TB)، أحجام مزودات الطاقة، توثيق BOQ، إعداد العروض التقنية، عروض أسعار العملاء. القدرة على تحجيم مشروع أمني كامل من مخطط الطابق حتى التكلفة النهائية.">Calculate cable quantities, PoE budgets, storage sizing, BOQ documentation, technical proposals, client quotations. Can size a full security system project from floor plan to final costing.</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ════════════════════ EXPERIENCE TIMELINE ════════════════════ -->
+<section id="experience" class="page-section">
+  <div class="section-eyebrow" data-en="// Career History" data-ar="// المسيرة المهنية">// Career History</div>
+  <h2 class="section-title" data-en="Work Experience — Explained" data-ar="الخبرة العملية — موضحة">Work Experience — Explained</h2>
+  <div class="section-divider"></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Feb 2024 – Mar 2025</div>
+      <div class="tl-role" data-en="IT & Networking Support Engineer" data-ar="مهندس دعم شبكات تقنية المعلومات">IT & Networking Support Engineer</div>
+      <div class="tl-company" data-en="Freelance / Various Projects — Riyadh, Saudi Arabia" data-ar="مستقل / مشاريع متعددة — الرياض، المملكة العربية السعودية">Freelance / Various Projects — Riyadh, Saudi Arabia</div>
+      <ul class="tl-bullets">
+        <li data-en="Configured VLANs and inter-VLAN routing on Cisco/Huawei managed switches for SME networks" data-ar="هيّأت VLANs والتوجيه بين الـ VLAN على مفاتيح Cisco/Huawei المُدارة لشبكات الشركات الصغيرة والمتوسطة">Configured VLANs and inter-VLAN routing on Cisco/Huawei managed switches for SME networks</li>
+        <li data-en="Installed and commissioned complete CCTV (IP and analog HD), access control, and fingerprint attendance systems end-to-end" data-ar="ركّبت وشغّلت أنظمة كاملة لكاميرات المراقبة (IP وتناظرية عالية الدقة) والتحكم بالدخول وأنظمة الحضور البيومترية من البداية للنهاية">Installed and commissioned complete CCTV, access control, and fingerprint attendance systems end-to-end</li>
+        <li data-en="Calculated full project BOQs: material quantities, cable run lengths, PoE budgets, NVR storage sizing" data-ar="حسبت قوائم المواد الكاملة للمشاريع: كميات المواد، أطوال الكابلات، ميزانيات PoE، تحجيم تخزين NVR">Calculated full project BOQs: material quantities, cable run lengths, PoE budgets, NVR storage sizing</li>
+        <li data-en="Delivered post-installation IT support and troubleshooting for hardware, software, and network connectivity" data-ar="قدّمت دعماً تقنياً بعد التركيب واستكشاف الأخطاء للأجهزة والبرامج واتصال الشبكة">Delivered post-installation IT support for hardware, software, and network connectivity</li>
+        <li data-en="Prepared technical proposals and BOQ documentation presented to clients to secure project contracts" data-ar="أعددت عروضاً تقنية ووثائق قوائم المواد قُدّمت للعملاء لتأمين عقود المشاريع">Prepared technical proposals and BOQ documentation for client presentations</li>
+      </ul>
+      <div style="margin-top:12px;padding:12px 16px;background:rgba(20,184,166,0.06);border:1px solid rgba(20,184,166,0.2);border-radius:8px;font-size:12px;color:#2dd4bf;" data-en="💡 Interview tip: Say: 'In Riyadh, I worked independently on multiple client projects simultaneously — handling everything from site survey and design to installation, commissioning, and handover documentation. This taught me to manage time, work without supervision, and deliver quality results consistently.'" data-ar="💡 نصيحة للمقابلة: قل: 'في الرياض، عملت بشكل مستقل على مشاريع متعددة للعملاء في نفس الوقت — من المسح الميداني والتصميم حتى التركيب والتشغيل ووثائق التسليم. علّمني ذلك إدارة الوقت والعمل باستقلالية وتقديم نتائج عالية الجودة باستمرار.'">💡 Interview tip: Say: 'In Riyadh, I worked independently on multiple client projects simultaneously — handling everything from site survey and design to installation, commissioning, and handover documentation.'</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Jan 2023 – Dec 2023</div>
+      <div class="tl-role" data-en="Wireless Fiber Installation Engineer" data-ar="مهندس تركيب الألياف اللاسلكية">Wireless Fiber Installation Engineer</div>
+      <div class="tl-company" data-en="Blue Nile Telecommunications — Khartoum, Sudan" data-ar="شركة النيل الأزرق للاتصالات — الخرطوم، السودان">Blue Nile Telecommunications — Khartoum, Sudan</div>
+      <ul class="tl-bullets">
+        <li data-en="Installed and precisely aligned wireless fiber antennas on rooftops and towers for telecom signal transmission" data-ar="ركّبت وضبطت بدقة هوائيات الألياف اللاسلكية على أسطح المباني والأبراج لإرسال إشارات الاتصالات">Installed and precisely aligned wireless fiber antennas on rooftops and towers for telecom signal transmission</li>
+        <li data-en="Configured Ubiquiti AirMAX point-to-point bridges, routers, switches, and Wi-Fi access points" data-ar="هيّأت جسور Ubiquiti AirMAX النقطة إلى نقطة، والموجهات والمفاتيح ونقاط الوصول Wi-Fi">Configured Ubiquiti AirMAX point-to-point bridges, routers, switches, and Wi-Fi access points</li>
+        <li data-en="Troubleshot network connectivity issues including signal interference, cable faults, and configuration errors" data-ar="استكشفت مشاكل اتصال الشبكة بما في ذلك التداخل في الإشارة وأعطال الكابلات وأخطاء التهيئة">Troubleshot network connectivity issues including signal interference, cable faults, and configuration errors</li>
+        <li data-en="Provided technical support to clients during and after installation ensuring stable, reliable connectivity" data-ar="قدّمت دعماً تقنياً للعملاء أثناء التركيب وبعده لضمان اتصال مستقر وموثوق">Provided technical support ensuring stable, reliable connectivity</li>
+      </ul>
+      <div style="margin-top:12px;padding:12px 16px;background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);border-radius:8px;font-size:12px;color:#60a5fa;" data-en="💡 Interview tip: Say: 'At Blue Nile Telecom I gained real field experience working outdoors in challenging environments — aligning antennas requires precision to within fractions of a degree, and I learned to use signal tools to verify link quality before leaving any site.'" data-ar="💡 نصيحة للمقابلة: قل: 'في شركة النيل الأزرق للاتصالات، اكتسبت خبرة ميدانية حقيقية في العمل في الهواء الطلق في بيئات صعبة — محاذاة الهوائيات تتطلب دقة عالية، وتعلّمت استخدام أدوات قياس الإشارة للتحقق من جودة الوصلة قبل مغادرة أي موقع.'">💡 Interview tip: Say: 'At Blue Nile Telecom I gained real field experience working outdoors — aligning antennas requires precision, and I learned to use signal tools to verify link quality before leaving any site.'</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Jun 2022 – Dec 2022</div>
+      <div class="tl-role" data-en="Sales Manager" data-ar="مدير مبيعات">Sales Manager</div>
+      <div class="tl-company" data-en="Ashabi Development Company — Khartoum, Sudan" data-ar="شركة أشابي للتطوير — الخرطوم، السودان">Ashabi Development Company — Khartoum, Sudan</div>
+      <ul class="tl-bullets">
+        <li data-en="Led a sales team and managed client relationships to achieve monthly revenue targets" data-ar="قدت فريق مبيعات وأدرت علاقات العملاء لتحقيق أهداف الإيرادات الشهرية">Led a sales team and managed client relationships to achieve monthly revenue targets</li>
+        <li data-en="Conducted product presentations, negotiated contract terms, and managed the full sales pipeline" data-ar="أجريت عروض تقديمية للمنتجات وتفاوضت على شروط العقود وأدرت مسار المبيعات الكامل">Conducted product presentations, negotiated contract terms, and managed the full sales pipeline</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CCTV ════════════════════ -->
+<section id="cctv" class="page-section" style="background:linear-gradient(180deg,var(--bg),var(--surface));margin:0;max-width:100%;padding:80px 40px;">
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="section-eyebrow" data-en="// Device Guide 01" data-ar="// دليل الأجهزة 01">// Device Guide 01</div>
+  <h2 class="section-title" data-en="CCTV Surveillance Systems" data-ar="أنظمة كاميرات المراقبة CCTV">CCTV Surveillance Systems</h2>
+  <div class="section-divider"></div>
+
+  <!-- TABS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('cctv','types')" data-en="Types of Cameras" data-ar="أنواع الكاميرات">Types of Cameras</button>
+    <button class="tab-btn" onclick="switchTab('cctv','install')" data-en="Installation Steps" data-ar="خطوات التركيب">Installation Steps</button>
+    <button class="tab-btn" onclick="switchTab('cctv','storage')" data-en="Storage Calculator" data-ar="حساب التخزين">Storage Calculator</button>
+    <button class="tab-btn" onclick="switchTab('cctv','trouble')" data-en="Troubleshooting" data-ar="استكشاف الأخطاء">Troubleshooting</button>
+  </div>
+
+  <!-- TAB: TYPES -->
+  <div class="tab-pane active" id="cctv-types">
+    <div class="device-main">
+      <div>
+        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border2);background:var(--surface);margin-bottom:20px;">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" style="width:100%;height:200px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.style.background='var(--surface2)';this.parentElement.innerHTML='<div style=\'padding:40px;text-align:center;font-size:40px;\'>📷</div>'" alt="IP Camera">
+          <div style="padding:14px 16px;font-size:12px;color:var(--muted);" data-en="IP Dome Camera — Most common in modern installations" data-ar="كاميرا دوم IP — الأكثر شيوعاً في التركيبات الحديثة">IP Dome Camera — Most common in modern installations</div>
+        </div>
+        <table class="specs-table" style="border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+          <thead><tr><th data-en="Type" data-ar="النوع">Type</th><th data-en="Resolution" data-ar="الدقة">Resolution</th><th data-en="Cable" data-ar="الكابل">Cable</th><th data-en="Best For" data-ar="الأفضل لـ">Best For</th></tr></thead>
+          <tbody>
+            <tr><td>IP Camera</td><td>2MP–8MP (4K)</td><td>CAT6 / PoE</td><td data-en="New installs, analytics" data-ar="تركيبات جديدة، تحليلات">New installs, analytics</td></tr>
+            <tr><td>AHD / TVI / CVI</td><td>1MP–8MP</td><td data-en="Coaxial (BNC)" data-ar="كابل محوري (BNC)">Coaxial (BNC)</td><td data-en="Upgrade existing coax" data-ar="ترقية بنية محورية موجودة">Upgrade existing coax</td></tr>
+            <tr><td>PTZ Camera</td><td>2MP–4MP</td><td>CAT6 / PoE+</td><td data-en="Wide area, operator-controlled" data-ar="مساحة واسعة، تحكم بشري">Wide area, operator-controlled</td></tr>
+            <tr><td data-en="Fisheye 360°" data-ar="سمكة العين 360°">Fisheye 360°</td><td>5MP–12MP</td><td>CAT6 / PoE</td><td data-en="Open spaces, lobbies" data-ar="مساحات مفتوحة، بهوات">Open spaces, lobbies</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div style="background:var(--surface2);border-radius:14px;padding:20px;border:1px solid var(--border);margin-bottom:16px;">
+          <div style="font-size:12px;color:var(--teal);font-weight:600;margin-bottom:12px;" data-en="📐 LENS SELECTION GUIDE" data-ar="📐 دليل اختيار العدسة">📐 LENS SELECTION GUIDE</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface);border-radius:8px;border:1px solid var(--border);">
+              <span style="font-size:12px;color:var(--text);" data-en="Wide indoor / corridor" data-ar="داخلي واسع / ممر">Wide indoor / corridor</span>
+              <span style="font-size:13px;color:var(--amber);font-family:'DM Mono',monospace;">2.8mm</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface);border-radius:8px;border:1px solid var(--border);">
+              <span style="font-size:12px;color:var(--text);" data-en="Standard office / entrance" data-ar="مكتب عادي / مدخل">Standard office / entrance</span>
+              <span style="font-size:13px;color:var(--amber);font-family:'DM Mono',monospace;">4mm</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface);border-radius:8px;border:1px solid var(--border);">
+              <span style="font-size:12px;color:var(--text);" data-en="Parking / medium distance" data-ar="موقف / مسافة متوسطة">Parking / medium distance</span>
+              <span style="font-size:13px;color:var(--amber);font-family:'DM Mono',monospace;">6mm</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface);border-radius:8px;border:1px solid var(--border);">
+              <span style="font-size:12px;color:var(--text);" data-en="Long distance / LPR" data-ar="مسافة بعيدة / لوحات الترخيص">Long distance / LPR</span>
+              <span style="font-size:13px;color:var(--amber);font-family:'DM Mono',monospace;">12–25mm</span>
+            </div>
+          </div>
+        </div>
+        <div class="diagram-wrap">
+          <div class="diagram-title" data-en="IP Camera Network Architecture" data-ar="بنية شبكة كاميرا IP">IP Camera Network Architecture</div>
+          <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+            <rect x="10" y="80" width="80" height="40" rx="8" fill="#1a7a6e" opacity=".3" stroke="#14b8a6" stroke-width="1"/>
+            <text x="50" y="97" text-anchor="middle" fill="#2dd4bf" font-size="9" font-family="monospace">IP Camera</text>
+            <text x="50" y="108" text-anchor="middle" fill="#2dd4bf" font-size="8" font-family="monospace">PoE</text>
+            <line x1="90" y1="100" x2="150" y2="100" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="120" y="90" text-anchor="middle" fill="#7a8ba0" font-size="8" font-family="monospace">CAT6</text>
+            <rect x="150" y="70" width="80" height="60" rx="8" fill="#1a2235" stroke="#3b82f6" stroke-width="1"/>
+            <text x="190" y="97" text-anchor="middle" fill="#60a5fa" font-size="9" font-family="monospace">PoE Switch</text>
+            <text x="190" y="110" text-anchor="middle" fill="#60a5fa" font-size="8" font-family="monospace">Managed</text>
+            <line x1="230" y1="100" x2="290" y2="100" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="260" y="90" text-anchor="middle" fill="#7a8ba0" font-size="8" font-family="monospace">CAT6/Fiber</text>
+            <rect x="290" y="70" width="80" height="60" rx="8" fill="#1a2235" stroke="#8b5cf6" stroke-width="1"/>
+            <text x="330" y="97" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="monospace">NVR Server</text>
+            <text x="330" y="110" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="monospace">H.265</text>
+            <line x1="370" y1="100" x2="420" y2="100" stroke="#8b5cf6" stroke-width="1.5"/>
+            <rect x="420" y="80" width="70" height="40" rx="8" fill="#1a2235" stroke="#f59e0b" stroke-width="1"/>
+            <text x="455" y="97" text-anchor="middle" fill="#fcd34d" font-size="9" font-family="monospace">Monitor</text>
+            <text x="455" y="108" text-anchor="middle" fill="#fcd34d" font-size="8" font-family="monospace">/ VMS</text>
+            <!-- Multiple cameras -->
+            <rect x="10" y="20" width="70" height="35" rx="6" fill="#1a7a6e" opacity=".3" stroke="#14b8a6" stroke-width="1"/>
+            <text x="45" y="34" text-anchor="middle" fill="#2dd4bf" font-size="8" font-family="monospace">IP Camera</text>
+            <text x="45" y="45" text-anchor="middle" fill="#2dd4bf" font-size="8" font-family="monospace">×N</text>
+            <line x1="80" y1="37" x2="150" y2="80" stroke="#14b8a6" stroke-width="1" stroke-dasharray="3,2"/>
+            <rect x="10" y="145" width="70" height="35" rx="6" fill="#1a7a6e" opacity=".3" stroke="#14b8a6" stroke-width="1"/>
+            <text x="45" y="159" text-anchor="middle" fill="#2dd4bf" font-size="8" font-family="monospace">IP Camera</text>
+            <text x="45" y="170" text-anchor="middle" fill="#2dd4bf" font-size="8" font-family="monospace">×N</text>
+            <line x1="80" y1="162" x2="150" y2="120" stroke="#14b8a6" stroke-width="1" stroke-dasharray="3,2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: INSTALL -->
+  <div class="tab-pane" id="cctv-install">
+    <div class="steps-list" style="--step-color:var(--blue-dim);--step-text:var(--blue)">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-content"><div class="step-title" data-en="Site Survey & Design" data-ar="المسح الميداني والتصميم">Site Survey & Design</div><div class="step-desc" data-en="Walk the site, identify camera positions (entrances, exits, blind spots), measure cable runs, note ceiling height. Check lighting conditions — decide if IR or white light cameras are needed. Calculate PoE budget and storage requirements before ordering." data-ar="امشِ في الموقع، حدد مواقع الكاميرات (المداخل والمخارج والنقاط العمياء)، قِس أطوال الكابلات، لاحظ ارتفاع السقف. تحقق من ظروف الإضاءة — قرر ما إذا كانت كاميرات IR أو الضوء الأبيض مطلوبة. احسب ميزانية PoE ومتطلبات التخزين قبل الطلب.">Walk the site, identify camera positions, measure cable runs, check lighting conditions. Calculate PoE budget and storage requirements before ordering.</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-content"><div class="step-title" data-en="Cable Pulling — CAT6 to each camera location" data-ar="سحب الكابلات — CAT6 لكل موقع كاميرا">Cable Pulling — CAT6 to each camera location</div><div class="step-desc" data-en="Pull CAT6 cables from each camera position back to the central switch location. Max run: 100m. Use conduit for outdoor runs. Label both ends of every cable. For runs over 100m: use fiber + PoE injector at camera end, or PoE extender." data-ar="اسحب كابلات CAT6 من كل موقع كاميرا إلى موقع المفتاح المركزي. الحد الأقصى: 100م. استخدم أنابيب الحماية للتركيبات الخارجية. ضع تسميات على طرفي كل كابل. للمسافات أكثر من 100م: استخدم الألياف + حاقن PoE عند الكاميرا، أو موسع PoE.">Pull CAT6 from each camera to switch. Max 100m. Use conduit outdoors. Label both ends. For runs over 100m: fiber + PoE injector or PoE extender.</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-content"><div class="step-title" data-en="Mount Camera Brackets & Cameras" data-ar="تركيب حوامل الكاميرات والكاميرات">Mount Camera Brackets & Cameras</div><div class="step-desc" data-en="For dome cameras on ceiling: use junction box. Mount at 2.5–3m height for face capture. Ensure the camera faces the approach path. For outdoor bullet cameras: angle slightly downward (15–20°) to avoid sky glare. Tighten all weather seals on outdoor cameras." data-ar="لكاميرات الدوم على السقف: استخدم صندوق تفريغ. ارفع على ارتفاع 2.5–3م لالتقاط الوجوه. تأكد أن الكاميرا تواجه مسار الاقتراب. لكاميرات البوليت الخارجية: أمل قليلاً للأسفل (15-20°) لتجنب وهج السماء. شدّ جميع مانعات الماء على الكاميرات الخارجية.">For dome cameras: mount at 2.5–3m height for face capture. For outdoor bullets: angle 15–20° downward. Tighten all weather seals.</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-content"><div class="step-title" data-en="Connect to PoE Switch — Power cameras on" data-ar="التوصيل بمفتاح PoE — تشغيل الكاميرات">Connect to PoE Switch — Power cameras on</div><div class="step-desc" data-en="Terminate CAT6 at the switch side with RJ45 (T568B standard). Connect to managed PoE switch. Verify camera powers up (LED indicator). Assign cameras to dedicated VLAN on the switch to isolate from corporate network." data-ar="أنهِ الكابل CAT6 عند طرف المفتاح بـ RJ45 (معيار T568B). وصّل بمفتاح PoE المُدار. تحقق من أن الكاميرا تعمل (مؤشر LED). خصص الكاميرات لـ VLAN منفصل على المفتاح لعزلها عن شبكة الشركة.">Terminate CAT6 with RJ45 T568B. Verify camera powers up. Assign cameras to dedicated VLAN to isolate from corporate network.</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-content"><div class="step-title" data-en="Configure NVR & Add Cameras" data-ar="تهيئة NVR وإضافة الكاميرات">Configure NVR & Add Cameras</div><div class="step-desc" data-en="Set NVR IP to same subnet as cameras. Use 'auto-discovery' or add cameras manually by IP. For cross-brand: use ONVIF protocol or RTSP URL (rtsp://user:pass@IP/stream1). Set recording schedule (24/7 or motion-triggered). Configure H.265 encoding to save 50% storage vs H.264." data-ar="اضبط IP الـ NVR على نفس شبكة الكاميرات الفرعية. استخدم 'الاكتشاف التلقائي' أو أضف الكاميرات يدوياً بالـ IP. للعلامات التجارية المختلطة: استخدم بروتوكول ONVIF أو RTSP URL. اضبط جدول التسجيل (24/7 أو عند الحركة). هيّأ ترميز H.265 لتوفير 50% من التخزين مقارنةً بـ H.264.">Set NVR IP. Use auto-discovery or ONVIF/RTSP for cross-brand cameras. Configure H.265 to save 50% storage vs H.264.</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">06</div>
+        <div class="step-content"><div class="step-title" data-en="Test, Verify & Handover Documentation" data-ar="الاختبار والتحقق ووثائق التسليم">Test, Verify & Handover Documentation</div><div class="step-desc" data-en="Test each camera: image quality, night vision IR at maximum distance, motion detection zones, recording playback. Document camera positions on a floor plan, camera IP addresses, NVR credentials. Prepare handover checklist for the client." data-ar="اختبر كل كاميرا: جودة الصورة، الرؤية الليلية IR على أقصى مسافة، مناطق كشف الحركة، استرجاع التسجيلات. وثّق مواضع الكاميرات على مخطط الطابق وعناوين IP والبيانات التعريفية لـ NVR. أعد قائمة التسليم للعميل.">Test each camera: image quality, night vision, motion detection, recording playback. Prepare handover documentation with camera map and credentials.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: STORAGE -->
+  <div class="tab-pane" id="cctv-storage">
+    <div style="background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:28px;max-width:600px;">
+      <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:20px;" data-en="📦 Storage Requirement Calculator" data-ar="📦 حاسبة متطلبات التخزين">📦 Storage Requirement Calculator</div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <label style="font-size:12px;color:var(--muted);min-width:160px;" data-en="Number of cameras:" data-ar="عدد الكاميرات:">Number of cameras:</label>
+          <input type="number" id="calc-cams" value="10" min="1" oninput="calcStorage()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:8px 14px;color:var(--text);font-size:14px;width:100px;outline:none;">
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <label style="font-size:12px;color:var(--muted);min-width:160px;" data-en="Bitrate per camera (Mbps):" data-ar="معدل البت لكل كاميرا (Mbps):">Bitrate per camera (Mbps):</label>
+          <input type="number" id="calc-bitrate" value="4" min="1" step="0.5" oninput="calcStorage()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:8px 14px;color:var(--text);font-size:14px;width:100px;outline:none;">
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <label style="font-size:12px;color:var(--muted);min-width:160px;" data-en="Retention days:" data-ar="أيام الاحتفاظ:">Retention days:</label>
+          <input type="number" id="calc-days" value="30" min="1" oninput="calcStorage()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:8px 14px;color:var(--text);font-size:14px;width:100px;outline:none;">
+        </div>
+        <div style="background:var(--surface2);border-radius:12px;padding:20px;border:1px solid rgba(20,184,166,.3);">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div><div style="font-size:11px;color:var(--muted);margin-bottom:4px;" data-en="Raw (H.264)" data-ar="خام (H.264)">Raw (H.264)</div><div id="calc-h264" style="font-size:22px;font-weight:700;color:var(--blue);font-family:'DM Mono',monospace;">—</div></div>
+            <div><div style="font-size:11px;color:var(--muted);margin-bottom:4px;" data-en="With H.265 (50% savings)" data-ar="مع H.265 (توفير 50%)">With H.265 (50% savings)</div><div id="calc-h265" style="font-size:22px;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace;">—</div></div>
+            <div><div style="font-size:11px;color:var(--muted);margin-bottom:4px;" data-en="+ 20% overhead" data-ar="+ 20% احتياطي">+ 20% overhead</div><div id="calc-final" style="font-size:22px;font-weight:700;color:var(--green);font-family:'DM Mono',monospace;">—</div></div>
+            <div><div style="font-size:11px;color:var(--muted);margin-bottom:4px;" data-en="Recommended HDDs" data-ar="HDDs الموصى بها">Recommended HDDs</div><div id="calc-hdds" style="font-size:22px;font-weight:700;color:var(--amber);font-family:'DM Mono',monospace;">—</div></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7;" data-en="Formula: Bitrate × Cameras × 3600 × 24 × Days ÷ 8 ÷ 1,000,000,000 = TB. Recommended: WD Purple or Seagate SkyHawk surveillance-grade HDDs. Use RAID 1 (minimum) on NVR for redundancy." data-ar="المعادلة: معدل البت × الكاميرات × 3600 × 24 × الأيام ÷ 8 ÷ 1,000,000,000 = TB. الموصى به: HDDs من نوع WD Purple أو Seagate SkyHawk للمراقبة. استخدم RAID 1 كحد أدنى على NVR للتكرار.">Formula: Bitrate × Cameras × 3600 × 24 × Days ÷ 8 ÷ 1,000,000,000 = TB. Recommended: WD Purple or Seagate SkyHawk HDDs. Use RAID 1 on NVR.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: TROUBLE -->
+  <div class="tab-pane" id="cctv-trouble">
+    <div class="trouble-grid">
+      <div class="trouble-item"><div class="trouble-problem" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div><div class="trouble-q" data-en="Camera on network but no video in NVR" data-ar="الكاميرا على الشبكة لكن لا يوجد فيديو في NVR">Camera on network but no video in NVR</div><div class="trouble-sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div><div class="trouble-s" data-en="Check camera IP vs NVR subnet. Verify ONVIF/RTSP credentials. Test with VLC: rtsp://user:pass@camera-ip/stream1" data-ar="تحقق من IP الكاميرا مقابل شبكة NVR الفرعية. تحقق من بيانات ONVIF/RTSP. اختبر بـ VLC: rtsp://user:pass@camera-ip/stream1">Check camera IP vs NVR subnet. Verify ONVIF/RTSP credentials. Test with VLC: rtsp://user:pass@camera-ip/stream1</div></div>
+      <div class="trouble-item"><div class="trouble-problem" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div><div class="trouble-q" data-en="Camera completely black at night" data-ar="الكاميرا سوداء كاملاً ليلاً">Camera completely black at night</div><div class="trouble-sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div><div class="trouble-s" data-en="Check IR LEDs with smartphone. Verify ICR day/night switching. Check IR range vs actual distance. Add external IR illuminator." data-ar="تحقق من LED الأشعة تحت الحمراء بكاميرا الهاتف. تحقق من تبديل ICR للوضع الليلي. تحقق من نطاق IR مقابل المسافة الفعلية. أضف إضاءة IR خارجية.">Check IR LEDs with smartphone. Verify ICR day/night switching. Check IR range vs actual distance. Add external IR illuminator.</div></div>
+      <div class="trouble-item"><div class="trouble-problem" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div><div class="trouble-q" data-en="Analog camera horizontal interference lines" data-ar="خطوط تداخل أفقية في الكاميرا التناظرية">Analog camera horizontal interference lines</div><div class="trouble-sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div><div class="trouble-s" data-en="Check BNC connectors for corrosion. Test for ground loops. Verify cable continuity. Check power supply stability." data-ar="تحقق من موصلات BNC من الصدأ. اختبر وجود حلقات أرضية. تحقق من استمرارية الكابل. تحقق من استقرار مزود الطاقة.">Check BNC connectors for corrosion. Test for ground loops. Verify cable continuity. Check power supply stability.</div></div>
+      <div class="trouble-item"><div class="trouble-problem" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div><div class="trouble-q" data-en="NVR HDD full before retention period" data-ar="HDD الـ NVR ممتلئ قبل فترة الاحتفاظ">NVR HDD full before retention period</div><div class="trouble-sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div><div class="trouble-s" data-en="Switch to H.265 encoding. Enable motion-triggered recording off-hours. Add more HDDs. Expand to NAS via iSCSI." data-ar="انتقل إلى ترميز H.265. فعّل التسجيل عند الحركة خارج ساعات العمل. أضف المزيد من HDDs. قم بالتوسع إلى NAS عبر iSCSI.">Switch to H.265 encoding. Enable motion-triggered recording off-hours. Add more HDDs. Expand to NAS via iSCSI.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ════════════════════ ACCESS CONTROL ════════════════════ -->
+<section id="access" class="page-section">
+  <div class="section-eyebrow" data-en="// Device Guide 02" data-ar="// دليل الأجهزة 02">// Device Guide 02</div>
+  <h2 class="section-title" data-en="Access Control Systems" data-ar="أنظمة التحكم بالدخول">Access Control Systems</h2>
+  <div class="section-divider"></div>
+
+  <div class="device-main">
+    <div>
+      <div style="background:var(--surface);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-bottom:20px;">
+        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80" style="width:100%;height:200px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=\'padding:40px;text-align:center;font-size:50px;background:var(--surface2);\'>🔐</div>'" alt="Access Control">
+        <div style="padding:12px 16px;font-size:12px;color:var(--muted);" data-en="Card reader + electric lock — Standard door setup" data-ar="قارئ بطاقة + قفل كهربائي — إعداد الباب القياسي">Card reader + electric lock — Standard door setup</div>
+      </div>
+      <div class="diagram-wrap">
+        <div class="diagram-title" data-en="Access Control Door Wiring" data-ar="توصيل باب التحكم بالدخول">Access Control Door Wiring</div>
+        <svg viewBox="0 0 480 180" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+          <rect x="5" y="60" width="70" height="60" rx="8" fill="#1a2235" stroke="#f59e0b" stroke-width="1.2"/>
+          <text x="40" y="86" text-anchor="middle" fill="#fcd34d" font-size="9" font-family="monospace">Card</text>
+          <text x="40" y="98" text-anchor="middle" fill="#fcd34d" font-size="9" font-family="monospace">Reader</text>
+          <text x="40" y="110" text-anchor="middle" fill="#7a8ba0" font-size="7" font-family="monospace">Wiegand/OSDP</text>
+          <line x1="75" y1="90" x2="120" y2="90" stroke="#f59e0b" stroke-width="1.5"/>
+          <rect x="120" y="50" width="100" height="80" rx="8" fill="#1a2235" stroke="#3b82f6" stroke-width="1.2"/>
+          <text x="170" y="82" text-anchor="middle" fill="#60a5fa" font-size="9" font-family="monospace">Access</text>
+          <text x="170" y="94" text-anchor="middle" fill="#60a5fa" font-size="9" font-family="monospace">Controller</text>
+          <text x="170" y="108" text-anchor="middle" fill="#7a8ba0" font-size="7" font-family="monospace">HID / ZKTeco</text>
+          <line x1="220" y1="90" x2="265" y2="70" stroke="#10b981" stroke-width="1.5"/>
+          <line x1="220" y1="90" x2="265" y2="110" stroke="#ef4444" stroke-width="1.5"/>
+          <rect x="265" y="50" width="80" height="35" rx="6" fill="#1a2235" stroke="#10b981" stroke-width="1"/>
+          <text x="305" y="65" text-anchor="middle" fill="#34d399" font-size="9" font-family="monospace">Mag-Lock</text>
+          <text x="305" y="78" text-anchor="middle" fill="#7a8ba0" font-size="7" font-family="monospace">Fail-Safe</text>
+          <rect x="265" y="95" width="80" height="35" rx="6" fill="#1a2235" stroke="#ef4444" stroke-width="1"/>
+          <text x="305" y="109" text-anchor="middle" fill="#f87171" font-size="9" font-family="monospace">Door Sensor</text>
+          <text x="305" y="122" text-anchor="middle" fill="#7a8ba0" font-size="7" font-family="monospace">REX Button</text>
+          <line x1="120" y1="90" x2="80" y2="160" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="4,2"/>
+          <rect x="5" y="148" width="75" height="30" rx="6" fill="#1a2235" stroke="#8b5cf6" stroke-width="1"/>
+          <text x="42" y="161" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="monospace">12V Power</text>
+          <text x="42" y="172" text-anchor="middle" fill="#7a8ba0" font-size="7" font-family="monospace">Supply + UPS</text>
+          <rect x="370" y="65" width="100" height="50" rx="8" fill="#1a2235" stroke="#14b8a6" stroke-width="1"/>
+          <text x="420" y="86" text-anchor="middle" fill="#2dd4bf" font-size="9" font-family="monospace">Management</text>
+          <text x="420" y="98" text-anchor="middle" fill="#2dd4bf" font-size="9" font-family="monospace">Software</text>
+          <text x="420" y="110" text-anchor="middle" fill="#7a8ba0" font-size="7" font-family="monospace">Access Levels</text>
+          <line x1="345" y1="90" x2="370" y2="90" stroke="#14b8a6" stroke-width="1.2" stroke-dasharray="3,2"/>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="steps-list" style="--step-color:var(--amber-dim);--step-text:var(--amber)">
+        <div class="step-item"><div class="step-num">01</div><div class="step-content"><div class="step-title" data-en="Cable Installation — Star Topology" data-ar="تركيب الكابلات — طبولوجيا النجمة">Cable Installation — Star Topology</div><div class="step-desc" data-en="Run one dedicated cable per door from door location back to central IDF/controller room. CAT6 for IP controllers, 22/4 shielded for readers (Wiegand), 18/2 shielded for lock power. Max 60m for reader cable without signal degradation." data-ar="مدّد كابلاً واحداً مخصصاً لكل باب من موقع الباب إلى غرفة IDF/وحدة التحكم المركزية. CAT6 لوحدات التحكم IP، 22/4 مدرع للقارئات (Wiegand)، 18/2 مدرع لطاقة الأقفال. الحد الأقصى 60م لكابل القارئ دون تدهور الإشارة.">Run one dedicated cable per door to central controller room. CAT6 for IP controllers, 22/4 shielded for readers, 18/2 for lock power.</div></div></div>
+        <div class="step-item"><div class="step-num">02</div><div class="step-content"><div class="step-title" data-en="Mount Reader on Door Frame (Outside)" data-ar="تركيب القارئ على إطار الباب (الخارج)">Mount Reader on Door Frame (Outside)</div><div class="step-desc" data-en="Mount reader at 90–105cm height from floor. Connect 5-wire Wiegand cable: RED=12V+, BLACK=GND, GREEN=D0, WHITE=D1, YELLOW=LED/Buzzer. Ensure tamper switch wires are connected to controller." data-ar="ركّب القارئ على ارتفاع 90-105سم من الأرض. وصّل كابل Wiegand المكون من 5 أسلاك: أحمر=12V+، أسود=GND، أخضر=D0، أبيض=D1، أصفر=LED/جرس. تأكد من توصيل أسلاك مفتاح التلاعب بوحدة التحكم.">Mount reader at 90–105cm. Connect 5-wire Wiegand: RED=12V+, BLACK=GND, GREEN=D0, WHITE=D1, YELLOW=LED/Buzzer.</div></div></div>
+        <div class="step-item"><div class="step-num">03</div><div class="step-content"><div class="step-title" data-en="Install Mag-Lock / Electric Strike on Door" data-ar="تركيب القفل المغناطيسي / اللاقط الكهربائي على الباب">Install Mag-Lock / Electric Strike on Door</div><div class="step-desc" data-en="Mag-lock (fail-safe): power on = locked, power off = open. Install on door frame with armature plate on door. Electric strike (fail-secure for storage): power on = open. Connect 12V/24V DC from power supply, route relay through controller for access events." data-ar="القفل المغناطيسي (Fail-Safe): تشغيل = مقفل، انقطاع = مفتوح. ركّب على إطار الباب مع لوح الذراع على الباب. اللاقط الكهربائي (Fail-Secure للتخزين): تشغيل = مفتوح. وصّل 12V/24V DC من مزود الطاقة، مرّر التتابع عبر وحدة التحكم لأحداث الدخول.">Mag-lock (fail-safe): power on = locked. Connect 12V DC from power supply through controller relay.</div></div></div>
+        <div class="step-item"><div class="step-num">04</div><div class="step-content"><div class="step-title" data-en="Configure Controller & Software" data-ar="تهيئة وحدة التحكم والبرنامج">Configure Controller & Software</div><div class="step-desc" data-en="Set controller IP address. Add to management software. Create access groups and time schedules. Enroll cards/credentials. Set anti-passback if required (needs entry AND exit readers). Test each door: access granted, access denied, held-open alarm." data-ar="اضبط عنوان IP لوحدة التحكم. أضفها إلى برنامج الإدارة. أنشئ مجموعات الوصول والجداول الزمنية. سجّل البطاقات/بيانات الاعتماد. اضبط Anti-Passback إذا لزم (يتطلب قارئي دخول وخروج). اختبر كل باب: دخول مسموح، دخول مرفوض، إنذار فتح الباب.">Set controller IP. Create access groups and schedules. Enroll credentials. Test: access granted, denied, held-open alarm.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ ATTENDANCE ════════════════════ -->
+<section id="attendance" class="page-section" style="background:var(--surface);margin:0;max-width:100%;padding:80px 40px;">
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="section-eyebrow" data-en="// Device Guide 03" data-ar="// دليل الأجهزة 03">// Device Guide 03</div>
+  <h2 class="section-title" data-en="Attendance & Fingerprint Systems" data-ar="أنظمة الحضور والبصمة">Attendance & Fingerprint Systems</h2>
+  <div class="section-divider"></div>
+  <div class="device-main">
+    <div>
+      <div style="background:var(--surface2);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-bottom:20px;">
+        <img src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=600&q=80" style="width:100%;height:200px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'padding:60px;text-align:center;font-size:60px;background:var(--surface3);\'>👆</div>'" alt="Fingerprint">
+        <div style="padding:12px 16px;font-size:12px;color:var(--muted);" data-en="ZKTeco Biometric Terminal — Fingerprint + Face + Card" data-ar="جهاز ZKTeco البيومتري — بصمة + وجه + بطاقة">ZKTeco Biometric Terminal — Fingerprint + Face + Card</div>
+      </div>
+      <table class="specs-table" style="border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+        <thead><tr><th data-en="Type" data-ar="النوع">Type</th><th>FAR</th><th data-en="Speed" data-ar="السرعة">Speed</th><th data-en="Use Case" data-ar="حالة الاستخدام">Use Case</th></tr></thead>
+        <tbody>
+          <tr><td data-en="Fingerprint (optical)" data-ar="بصمة (ضوئية)">Fingerprint (optical)</td><td>0.001%</td><td data-en="<1 sec" data-ar="أقل من ثانية"><1 sec</td><td data-en="Office, small groups" data-ar="مكتب، مجموعات صغيرة">Office, small groups</td></tr>
+          <tr><td data-en="Face Recognition" data-ar="التعرف على الوجه">Face Recognition</td><td>0.0001%</td><td>0.3 sec</td><td data-en="High-traffic factories" data-ar="مصانع ذات حركة عالية">High-traffic factories</td></tr>
+          <tr><td data-en="Iris Recognition" data-ar="قزحية العين">Iris Recognition</td><td>0.00001%</td><td>2 sec</td><td data-en="High security, government" data-ar="أمان عالٍ، حكومي">High security, government</td></tr>
+          <tr><td data-en="Palm Vein" data-ar="أوردة الكف">Palm Vein</td><td>0.00001%</td><td>1 sec</td><td data-en="Hospitals, clean rooms" data-ar="مستشفيات، غرف نظيفة">Hospitals, clean rooms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="steps-list" style="--step-color:var(--purple-dim);--step-text:var(--purple)">
+      <div class="step-item"><div class="step-num">01</div><div class="step-content"><div class="step-title" data-en="Mount Terminal at Correct Height" data-ar="تركيب الجهاز على الارتفاع الصحيح">Mount Terminal at Correct Height</div><div class="step-desc" data-en="For fingerprint: mount at 90–115cm from floor. For face recognition: mount at 130–150cm so camera captures face directly. Use surface mounting box or flush mount. Avoid direct sunlight exposure for face recognition terminals — causes overexposure." data-ar="للبصمة: ركّب على ارتفاع 90-115سم من الأرض. للتعرف على الوجه: ركّب على 130-150سم حتى تلتقط الكاميرا الوجه مباشرة. استخدم صندوق التركيب السطحي أو المدمج. تجنب تعرض أجهزة التعرف على الوجه لأشعة الشمس المباشرة — يسبب التعريض الزائد.">For fingerprint: 90–115cm. For face: 130–150cm. Avoid direct sunlight for face recognition terminals.</div></div></div>
+      <div class="step-item"><div class="step-num">02</div><div class="step-content"><div class="step-title" data-en="Connect Power & Network (TCP/IP)" data-ar="توصيل الطاقة والشبكة (TCP/IP)">Connect Power & Network (TCP/IP)</div><div class="step-desc" data-en="Power: 12V DC adapter or PoE. Network: CAT6 to managed switch, assign static IP to device. Set device IP, gateway, subnet from front panel or web interface. ZKTeco uses TCP port 4370 — open this on firewall for software connectivity." data-ar="الطاقة: محول 12V DC أو PoE. الشبكة: CAT6 إلى المفتاح المُدار، خصص IP ثابتاً للجهاز. اضبط IP الجهاز والبوابة والشبكة الفرعية من اللوحة الأمامية أو واجهة الويب. ZKTeco يستخدم المنفذ TCP 4370 — افتح هذا في جدار الحماية لاتصال البرنامج.">Power: 12V DC or PoE. Network: assign static IP. ZKTeco uses TCP port 4370 — open on firewall.</div></div></div>
+      <div class="step-item"><div class="step-num">03</div><div class="step-content"><div class="step-title" data-en="Enroll Employees (Fingerprints / Face)" data-ar="تسجيل الموظفين (البصمات / الوجوه)">Enroll Employees (Fingerprints / Face)</div><div class="step-desc" data-en="Add from device or from ZKBioTime software (preferred). Enroll minimum 3 fingerprint samples per employee for accuracy. For face: stand 50cm from camera, remove glasses, ensure good lighting. Assign Employee ID — must match HR system exactly." data-ar="أضف من الجهاز أو من برنامج ZKBioTime (مفضل). سجّل 3 عينات بصمة كحد أدنى لكل موظف للدقة. للوجه: قف على بعد 50سم من الكاميرا، أزل النظارات، تأكد من الإضاءة الجيدة. خصص معرف الموظف — يجب أن يتطابق مع نظام الموارد البشرية بدقة.">Enroll minimum 3 fingerprint samples. For face: stand 50cm from camera. Employee ID must match HR system exactly.</div></div></div>
+      <div class="step-item"><div class="step-num">04</div><div class="step-content"><div class="step-title" data-en="Configure HR Software Integration" data-ar="تهيئة تكامل برامج الموارد البشرية">Configure HR Software Integration</div><div class="step-desc" data-en="Use ZKBioTime or ZKHRMS. Connect device to server via TCP/IP. Set NTP server for time sync — critical for accurate attendance records. Configure shift rules, overtime calculation, and holiday calendar. Test with 10 pilot employees before full rollout." data-ar="استخدم ZKBioTime أو ZKHRMS. وصّل الجهاز بالخادم عبر TCP/IP. اضبط خادم NTP للمزامنة الزمنية — ضروري لدقة سجلات الحضور. هيّأ قواعد الدوام وحساب الإضافي والتقويم. اختبر مع 10 موظفين تجريبياً قبل الطرح الكامل.">Connect via TCP/IP to server. Set NTP for time sync. Test with 10 pilot employees before full rollout.</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ════════════════════ NETWORKING ════════════════════ -->
+<section id="network" class="page-section">
+  <div class="section-eyebrow" data-en="// Device Guide 04" data-ar="// دليل الأجهزة 04">// Device Guide 04</div>
+  <h2 class="section-title" data-en="Networking — Switches, VLANs & Infrastructure" data-ar="الشبكات — المفاتيح والـ VLAN والبنية التحتية">Networking — Switches, VLANs & Infrastructure</h2>
+  <div class="section-divider"></div>
+  <div class="device-main">
+    <div>
+      <div style="background:var(--surface);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-bottom:20px;">
+        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80" style="width:100%;height:200px;object-fit:cover;display:block;" onerror="this.parentElement.innerHTML='<div style=\'padding:60px;text-align:center;font-size:60px;background:var(--surface2);\'>🌐</div>'" alt="Network switch">
+        <div style="padding:12px 16px;font-size:12px;color:var(--muted);" data-en="Managed PoE switch in network rack — Core of any security system" data-ar="مفتاح PoE مُدار في رف الشبكة — أساس أي نظام أمني">Managed PoE switch in network rack — Core of any security system</div>
+      </div>
+      <div class="diagram-wrap">
+        <div class="diagram-title" data-en="VLAN Segmentation for Security Systems" data-ar="تقسيم الـ VLAN لأنظمة الأمن">VLAN Segmentation for Security Systems</div>
+        <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+          <rect x="170" y="80" width="140" height="50" rx="8" fill="#1a2235" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="240" y="100" text-anchor="middle" fill="#60a5fa" font-size="10" font-family="monospace">Layer 3 Switch</text>
+          <text x="240" y="115" text-anchor="middle" fill="#7a8ba0" font-size="8" font-family="monospace">Core / Firewall</text>
+          <!-- VLAN 10 -->
+          <rect x="10" y="160" width="90" height="35" rx="6" fill="#1a2235" stroke="#10b981" stroke-width="1"/>
+          <text x="55" y="174" text-anchor="middle" fill="#34d399" font-size="9" font-family="monospace">VLAN 10</text>
+          <text x="55" y="186" text-anchor="middle" fill="#7a8ba0" font-size="8" font-family="monospace">Corporate</text>
+          <line x1="55" y1="160" x2="200" y2="130" stroke="#10b981" stroke-width="1" stroke-dasharray="4,2"/>
+          <!-- VLAN 20 -->
+          <rect x="120" y="160" width="90" height="35" rx="6" fill="#1a2235" stroke="#3b82f6" stroke-width="1"/>
+          <text x="165" y="174" text-anchor="middle" fill="#60a5fa" font-size="9" font-family="monospace">VLAN 20</text>
+          <text x="165" y="186" text-anchor="middle" fill="#7a8ba0" font-size="8" font-family="monospace">CCTV</text>
+          <line x1="165" y1="160" x2="220" y2="130" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4,2"/>
+          <!-- VLAN 30 -->
+          <rect x="230" y="160" width="90" height="35" rx="6" fill="#1a2235" stroke="#f59e0b" stroke-width="1"/>
+          <text x="275" y="174" text-anchor="middle" fill="#fcd34d" font-size="9" font-family="monospace">VLAN 30</text>
+          <text x="275" y="186" text-anchor="middle" fill="#7a8ba0" font-size="8" font-family="monospace">Access Ctrl</text>
+          <line x1="275" y1="160" x2="260" y2="130" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,2"/>
+          <!-- VLAN 40 -->
+          <rect x="340" y="160" width="90" height="35" rx="6" fill="#1a2235" stroke="#8b5cf6" stroke-width="1"/>
+          <text x="385" y="174" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="monospace">VLAN 40</text>
+          <text x="385" y="186" text-anchor="middle" fill="#7a8ba0" font-size="8" font-family="monospace">Attendance</text>
+          <line x1="385" y1="160" x2="290" y2="130" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="4,2"/>
+          <!-- Internet -->
+          <rect x="185" y="10" width="110" height="40" rx="8" fill="#1a2235" stroke="#14b8a6" stroke-width="1.2"/>
+          <text x="240" y="26" text-anchor="middle" fill="#2dd4bf" font-size="9" font-family="monospace">Internet / WAN</text>
+          <text x="240" y="40" text-anchor="middle" fill="#7a8ba0" font-size="7" font-family="monospace">Router / Firewall</text>
+          <line x1="240" y1="50" x2="240" y2="80" stroke="#14b8a6" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--surface2);border-radius:14px;padding:20px;border:1px solid var(--border);margin-bottom:20px;">
+        <div style="font-size:12px;color:var(--blue);font-weight:600;margin-bottom:14px;" data-en="⚡ PoE Standards — Know the Difference" data-ar="⚡ معايير PoE — اعرف الفرق">⚡ PoE Standards — Know the Difference</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:8px;border:1px solid var(--border);">
+            <span style="font-size:12px;color:var(--text);">IEEE 802.3af (PoE)</span>
+            <span style="font-size:12px;color:var(--amber);font-family:'DM Mono',monospace;" data-en="Max 15.4W / port" data-ar="أقصى 15.4W / منفذ">Max 15.4W / port</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:8px;border:1px solid var(--border);">
+            <span style="font-size:12px;color:var(--text);">IEEE 802.3at (PoE+)</span>
+            <span style="font-size:12px;color:var(--blue);font-family:'DM Mono',monospace;" data-en="Max 30W / port" data-ar="أقصى 30W / منفذ">Max 30W / port</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:8px;border:1px solid var(--border);">
+            <span style="font-size:12px;color:var(--text);">IEEE 802.3bt (PoE++)</span>
+            <span style="font-size:12px;color:var(--green);font-family:'DM Mono',monospace;" data-en="Max 90W / port" data-ar="أقصى 90W / منفذ">Max 90W / port</span>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted);line-height:1.6;" data-en="PoE Budget Formula: Total camera wattage × 1.2 (20% overhead) = minimum switch PoE budget." data-ar="معادلة ميزانية PoE: إجمالي استهلاك الكاميرات × 1.2 (احتياطي 20%) = الحد الأدنى لميزانية PoE للمفتاح.">PoE Budget Formula: Total camera wattage × 1.2 (20% overhead) = minimum switch PoE budget.</div>
+      </div>
+      <div class="steps-list" style="--step-color:var(--blue-dim);--step-text:var(--blue)">
+        <div class="step-item"><div class="step-num">01</div><div class="step-content"><div class="step-title" data-en="Design Three-Tier Network Architecture" data-ar="تصميم بنية الشبكة ثلاثية الطبقات">Design Three-Tier Network Architecture</div><div class="step-desc" data-en="Access layer: PoE switches per floor connecting cameras and devices. Distribution layer: floor switches uplink to core via fiber (1Gbps or 10Gbps). Core: connects to NVR server and internet router. Each camera floor: 20 cams × 4Mbps = 80Mbps — 1Gbps fiber gives 12× headroom." data-ar="طبقة الوصول: مفاتيح PoE لكل طابق توصل الكاميرات والأجهزة. طبقة التوزيع: مفاتيح الطوابق ترتفع إلى الأساسية عبر الألياف (1Gbps أو 10Gbps). الأساسية: توصل بسيرفر NVR وموجه الإنترنت. طابق الكاميرات: 20 كاميرا × 4Mbps = 80Mbps — الألياف 1Gbps تعطي هامشاً 12×.">Access: PoE switches per floor. Distribution: fiber uplinks. Core: NVR + internet. 20 cams × 4Mbps = 80Mbps; 1Gbps fiber gives 12× headroom.</div></div></div>
+        <div class="step-item"><div class="step-num">02</div><div class="step-content"><div class="step-title" data-en="Configure VLANs to Isolate Security Systems" data-ar="تهيئة VLANs لعزل أنظمة الأمن">Configure VLANs to Isolate Security Systems</div><div class="step-desc" data-en="VLAN 10: Corporate LAN. VLAN 20: CCTV cameras + NVR. VLAN 30: Access control controllers. VLAN 40: Attendance terminals. Configure inter-VLAN routing with ACL: only management server can cross VLANs. Corporate users cannot reach camera streams." data-ar="VLAN 10: شبكة الشركة. VLAN 20: كاميرات CCTV + NVR. VLAN 30: وحدات التحكم بالدخول. VLAN 40: أجهزة الحضور. هيّأ التوجيه بين VLANs مع ACL: فقط سيرفر الإدارة يمكنه التحرك بين VLANs. موظفو الشركة لا يصلون بث الكاميرات.">VLAN 10 Corporate, VLAN 20 CCTV, VLAN 30 Access Control, VLAN 40 Attendance. ACL: only management server crosses VLANs.</div></div></div>
+        <div class="step-item"><div class="step-num">03</div><div class="step-content"><div class="step-title" data-en="Security Hardening — BEFORE Handover" data-ar="تصليب الأمان — قبل التسليم">Security Hardening — BEFORE Handover</div><div class="step-desc" data-en="Change ALL default passwords on every device. Disable unused switch ports. Enable HTTPS/SSH only — disable HTTP/Telnet. Update firmware on all cameras and switches. Block camera ports at firewall (80, 8080, 554). Set up VPN for remote admin. Sync NTP on all devices." data-ar="غيّر جميع كلمات المرور الافتراضية على كل جهاز. عطّل منافذ المفاتيح غير المستخدمة. فعّل HTTPS/SSH فقط — عطّل HTTP/Telnet. حدّث البرامج الثابتة على جميع الكاميرات والمفاتيح. احظر منافذ الكاميرا في جدار الحماية (80، 8080، 554). أعد VPN للإدارة عن بعد. زامن NTP على جميع الأجهزة.">Change ALL default passwords. Enable HTTPS/SSH only. Update all firmware. Block camera ports at firewall. Set up VPN for remote admin.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FIBER / WIRELESS ════════════════════ -->
+<section id="fiber" class="page-section" style="background:linear-gradient(180deg,var(--surface),var(--bg));margin:0;max-width:100%;padding:80px 40px;">
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="section-eyebrow" data-en="// Device Guide 05" data-ar="// دليل الأجهزة 05">// Device Guide 05</div>
+  <h2 class="section-title" data-en="Fiber Optic & Wireless Systems" data-ar="أنظمة الألياف الضوئية واللاسلكية">Fiber Optic & Wireless Systems</h2>
+  <div class="section-divider"></div>
+  <div class="device-main">
+    <div>
+      <div style="background:var(--surface);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-bottom:20px;">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80" style="width:100%;height:200px;object-fit:cover;display:block;" onerror="this.parentElement.innerHTML='<div style=\'padding:60px;text-align:center;font-size:60px;background:var(--surface2);\'>📡</div>'" alt="Fiber optic">
+        <div style="padding:12px 16px;font-size:12px;color:var(--muted);" data-en="Fiber optic cable — Single-mode for long distance inter-building runs" data-ar="كابل الألياف الضوئية — أحادي الوضع للمسافات الطويلة بين المباني">Fiber optic cable — Single-mode for long distance inter-building runs</div>
+      </div>
+      <table class="specs-table" style="border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+        <thead><tr><th data-en="Type" data-ar="النوع">Type</th><th data-en="Max Distance" data-ar="أقصى مسافة">Max Distance</th><th data-en="Bandwidth" data-ar="عرض النطاق">Bandwidth</th><th data-en="Use" data-ar="الاستخدام">Use</th></tr></thead>
+        <tbody>
+          <tr><td>CAT6</td><td>100m</td><td>1 Gbps</td><td data-en="Within floor" data-ar="داخل الطابق">Within floor</td></tr>
+          <tr><td data-en="Multi-mode fiber" data-ar="ألياف متعددة الوضع">Multi-mode fiber</td><td>550m</td><td>10 Gbps</td><td data-en="Building backbone" data-ar="عمود المبنى">Building backbone</td></tr>
+          <tr><td data-en="Single-mode fiber" data-ar="ألياف أحادية الوضع">Single-mode fiber</td><td>10km+</td><td>100 Gbps</td><td data-en="Inter-building, campus" data-ar="بين المباني، الحرم">Inter-building, campus</td></tr>
+          <tr><td data-en="Wireless bridge" data-ar="جسر لاسلكي">Wireless bridge</td><td>10km+</td><td>1 Gbps</td><td data-en="No-cable outdoor" data-ar="خارجي بدون كابل">No-cable outdoor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="steps-list" style="--step-color:var(--green-dim);--step-text:var(--green)">
+      <div class="step-item"><div class="step-num">01</div><div class="step-content"><div class="step-title" data-en="Choose Fiber Type: Single-mode vs Multi-mode" data-ar="اختر نوع الألياف: أحادية أم متعددة الوضع">Choose Fiber Type: Single-mode vs Multi-mode</div><div class="step-desc" data-en="Single-mode (SMF): yellow jacket, 9/125μm core — for runs over 300m and inter-building. Multi-mode (MMF): orange/aqua jacket, 50/62.5μm — for building backbone up to 550m. SMF SFP modules are slightly more expensive but the cable cost is similar. Always use SMF for new campus installations." data-ar="أحادي الوضع (SMF): غلاف أصفر، قلب 9/125μm — للمسافات أكثر من 300م وبين المباني. متعدد الوضع (MMF): غلاف برتقالي/تركواز، 50/62.5μm — لعمود المبنى حتى 550م. وحدات SMF SFP أغلى قليلاً لكن تكلفة الكابل متشابهة. استخدم دائماً SMF للتركيبات الجديدة في الحرم الجامعي.">SMF (yellow, 9/125μm): inter-building, 10km+. MMF (orange, 50/62.5μm): building backbone, 550m. Always use SMF for new campus installations.</div></div></div>
+      <div class="step-item"><div class="step-num">02</div><div class="step-content"><div class="step-title" data-en="Pull & Protect the Fiber Cable" data-ar="سحب وحماية كابل الألياف">Pull & Protect the Fiber Cable</div><div class="step-desc" data-en="Fiber cannot be bent sharply — minimum bend radius 30mm for standard fiber. Pull with no more than 60N tension. Use conduit for all outdoor runs. For ceiling runs use cable trays. Never staple fiber. At both ends leave 2–3m service loop." data-ar="لا يمكن ثني الألياف بشكل حاد — الحد الأدنى لنصف قطر الانحناء 30مم للألياف القياسية. اسحب بشد لا يزيد على 60 نيوتن. استخدم أنابيب الحماية لجميع التركيبات الخارجية. للتركيبات على الأسقف استخدم صواني الكابلات. لا تستخدم مسامير لتثبيت الألياف. اترك حلقة خدمة 2-3م في كلا الطرفين.">Never bend sharply (min 30mm radius). Max pull tension 60N. Use conduit outdoors. Leave 2–3m service loop at each end.</div></div></div>
+      <div class="step-item"><div class="step-num">03</div><div class="step-content"><div class="step-title" data-en="Terminate at Patch Panel (ODF)" data-ar="الإنهاء عند لوحة التوزيع (ODF)">Terminate at Patch Panel (ODF)</div><div class="step-desc" onclick="alert('Fusion splicing: use fusion splicer machine to fuse two fiber ends — permanent, lowest loss (0.02dB). Mechanical splicing: push fibers together in sleeve — quick but higher loss. SC/LC connectors: SC is larger, easier to handle. LC is small form factor, used in SFP modules.')" data-en="Use SC or LC connectors. Termination methods: (1) Fusion splicing — permanent, lowest loss, requires splicer machine. (2) Pre-terminated pigtails — quick, reliable. (3) Mechanical splice — field-deployable but higher loss. Always test with OTDR to verify splice/connector loss." data-ar="استخدم موصلات SC أو LC. طرق الإنهاء: (1) اللحام الانصهاري — دائم، أقل خسارة، يتطلب آلة لحام. (2) ذيول المشغل الجاهزة — سريع وموثوق. (3) الربط الميكانيكي — قابل للتطبيق ميدانياً لكن خسارة أعلى. اختبر دائماً بـ OTDR للتحقق من خسارة الرابط/الموصل.">SC or LC connectors. Fusion splicing: lowest loss. Always test with OTDR to verify connector/splice loss.</div></div></div>
+      <div class="step-item"><div class="step-num">04</div><div class="step-content"><div class="step-title" data-en="Wireless Bridge Alignment (Ubiquiti AirMAX)" data-ar="محاذاة الجسر اللاسلكي (Ubiquiti AirMAX)">Wireless Bridge Alignment (Ubiquiti AirMAX)</div><div class="step-desc" data-en="Mount both units on poles/masts with clear line-of-sight. Access Ubiquiti web interface (192.168.1.20). Set one as AP, other as Station. Use airOS signal bar tool to fine-align azimuth and elevation — target TX/RX signal above -60dBm. Test with iperf for throughput verification." data-ar="ركّب كلتا الوحدتين على أعمدة/صوارٍ مع خط رؤية واضح. ادخل إلى واجهة الويب لـ Ubiquiti (192.168.1.20). اضبط أحدهما كـ AP والآخر كـ Station. استخدم أداة شريط إشارة airOS للمحاذاة الدقيقة للسمت والارتفاع — استهدف إشارة TX/RX أعلى من -60dBm. اختبر بـ iperf للتحقق من الإنتاجية.">Mount with clear line-of-sight. Set one as AP, other as Station. Target signal above -60dBm. Test throughput with iperf.</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Amro Mohamed Alzuber</span> · IT Networking Engineer · Riyadh, Saudi Arabia</p>
+  <p style="margin-top:8px;" data-en="This website was built for interview preparation and technical reference." data-ar="تم بناء هذا الموقع للتحضير للمقابلات والمرجع التقني.">This website was built for interview preparation and technical reference.</p>
+</footer>
+
+<script>
+// ── LANGUAGE TOGGLE ──
+let lang = 'en';
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('lang-label').textContent = lang === 'en' ? '🌐 العربية' : '🌐 English';
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    el.innerHTML = el.getAttribute('data-' + lang);
+  });
+  renderQA();
+  calcStorage();
+}
+
+// ── SMOOTH SCROLL ──
+function scrollTo(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+// ── TABS ──
+function switchTab(section, tab) {
+  document.querySelectorAll('#' + section + '-' + tab).forEach(el => {});
+  const panes = document.querySelectorAll('[id^="' + section + '-"]');
+  panes.forEach(p => p.classList.remove('active'));
+  const btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(b => b.classList.remove('active'));
+  const pane = document.getElementById(section + '-' + tab);
+  if (pane) pane.classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── QA TOGGLE ──
+function toggleQA(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+// ── Q&A DATA ──
+const qaData = {
+  en: [
+    { q: "Tell me about yourself.", a: "My name is Amro Alzuber. I'm an IT Networking and Low Current Systems Engineer with hands-on experience in installing and configuring CCTV, access control, attendance systems, and network infrastructure. I hold a Bachelor's in Information Technology from Khartoum University and I'm currently advancing through my CCNA certification. I've worked in Riyadh as a freelance engineer handling full projects from site survey to client handover, and previously as a Wireless Fiber Installation Engineer at Blue Nile Telecommunications in Sudan. I'm a practical engineer who enjoys solving technical problems on-site.", tip: "Keep this to 90 seconds. End with: 'I'm excited about this opportunity because it aligns perfectly with my technical background.'" },
+    { q: "What is your experience with CCTV systems?", a: "I have hands-on experience installing both IP and Analog HD (AHD/TVI) camera systems. On the IP side: I configure NVRs (Hikvision, Dahua), set up PoE switches with VLANs to isolate camera traffic, use ONVIF and RTSP for cross-brand compatibility, and calculate storage requirements using H.265 encoding. I also know how to select lens focal lengths — 2.8mm for wide indoor, 4mm for standard, 6mm for medium distance, and varifocal for flexible coverage. For troubleshooting: I verify IR LEDs with a smartphone in dark conditions, check ONVIF connectivity with VLC, and diagnose ground loops on analog systems.", tip: "Always mention H.265 vs H.264 storage saving. Interviewers love this — it shows you think about cost and efficiency." },
+    { q: "Explain how access control systems work.", a: "An access control system has several key components: the controller (HID, ZKTeco InBio) which is the brain; card readers on the door using Wiegand or OSDP protocol — I prefer OSDP for new installations because it's AES-128 encrypted and bidirectional, unlike Wiegand which is unencrypted and vulnerable to replay attacks; electric locks — either mag-locks which are fail-safe (release when power cuts), or electric strikes; door sensors and exit buttons (REX). For wiring, I run a star topology from each door back to the controller room — CAT6 for IP controllers, 22/4 shielded for reader cables. I also configure anti-passback for high-security zones and integrate with fire alarm systems so all mag-locks release during a fire alarm.", tip: "Mention the fire integration — this shows safety awareness, which impresses interviewers every time." },
+    { q: "What do you know about networking and VLANs?", a: "I design and configure networks using a three-tier architecture: access layer (PoE switches per floor), distribution layer (fiber uplinks 1/10Gbps), and core layer (NVR server and router). For security systems, I always segment using VLANs: VLAN 10 corporate, VLAN 20 CCTV, VLAN 30 access control, VLAN 40 attendance. Inter-VLAN routing is controlled by ACLs so corporate users cannot reach camera streams. I configure managed Cisco or Huawei switches, set up DHCP reservations, and I've used Cisco Packet Tracer for lab simulations. I'm also familiar with PoE standards: 802.3af (15.4W), 802.3at PoE+ (30W), and 802.3bt PoE++ (90W).", tip: "Mention PoE budget calculation: Total device wattage × 1.2 = minimum switch PoE budget. Shows you think quantitatively." },
+    { q: "What experience do you have with fiber optic?", a: "At Blue Nile Telecommunications, I worked daily with wireless fiber installations — I installed and aligned Ubiquiti AirMAX point-to-point bridges, configured them as AP and Station, and used the airOS alignment tool to achieve signal levels above -60dBm. I understand the difference between single-mode fiber (SMF, yellow jacket, 9μm core, 10km+ range) and multi-mode (MMF, orange jacket, 50μm core, 550m). I know ODF termination, the difference between fusion splicing (lowest loss, permanent) and mechanical splicing (field-deployable), and how to verify connection quality with an OTDR.", tip: "When asked about fiber, always mention OTDR testing — it shows you don't guess, you verify with instruments." },
+    { q: "How do you calculate a project BOQ?", a: "I start with a site survey and floor plan. Then I calculate: cable quantities (number of cameras × average run distance + 20% waste), PoE switch ports and budget (total camera wattage × 1.2), NVR storage (Bitrate × Cameras × Hours × Days ÷ 8 × 3600 = bytes, then ÷ 1 billion for GB), number of controller panels (1 panel per 4–8 doors), and power supplies per cluster. I then prepare a Bill of Quantities in Excel with item descriptions, quantities, unit prices, and totals — which becomes the foundation for the technical proposal to the client.", tip: "Show your storage formula in numbers: 10 cameras × 4Mbps × 24h × 30 days = 12.96TB raw. With H.265 = 6.5TB. This precision impresses technical interviewers." },
+    { q: "What is your experience with attendance/biometric systems?", a: "I have installed ZKTeco terminals for fingerprint and face recognition attendance. For installation: I mount face terminals at 130–150cm height, connect via TCP/IP with a static IP, open port 4370 for ZKBioTime software connectivity, enroll employees (minimum 3 fingerprint samples per person), and configure NTP time sync — which is critical for accurate attendance records. I understand the difference between 1:1 verification (fast — compares to one template when user presents a card) and 1:N identification (searches entire database — slower at scale, better with AI face terminals). I also know about Saudi PDPL requirements for biometric data storage.", tip: "Always mention NTP sync — many engineers forget this and records are wrong. Mentioning it shows real field experience." },
+    { q: "Describe a difficult technical problem you solved.", a: "On a 3-floor office CCTV project in Riyadh, cameras on the second floor were dropping intermittently. After investigation, I found the PoE switch was overloaded — 16 cameras drawing 12W each totalled 192W but the switch only had a 195W PoE budget with no overhead. Under warm conditions the switch throttled power to some ports. Solution: I reconfigured to spread cameras across two switches, added a dedicated power supply for the PTZ cameras (which needed PoE+), and enabled QoS to prioritize video traffic. Result: zero drops since deployment. This taught me to always add 20% PoE budget headroom during design.", tip: "Use the STAR format: Situation, Task, Action, Result. Always end with what you learned — it shows growth mindset." },
+  ],
+  ar: [
+    { q: "أخبرني عن نفسك.", a: "اسمي عمرو الزبير. مهندس شبكات تقنية معلومات وأنظمة ذات تيار منخفض مع خبرة عملية في تركيب وتهيئة كاميرات المراقبة وأنظمة التحكم بالدخول والحضور والبنية التحتية للشبكات. أحمل درجة بكالوريوس في تقنية المعلومات من جامعة الخرطوم وأتقدم حالياً في شهادة CCNA. عملت في الرياض كمهندس مستقل أتولى المشاريع الكاملة من المسح الميداني حتى تسليم العميل، وسابقاً كمهندس تركيب ألياف لاسلكية في شركة النيل الأزرق للاتصالات بالسودان.", tip: "حافظ على 90 ثانية. اختم بـ: 'أنا متحمس لهذه الفرصة لأنها تتوافق تماماً مع خلفيتي التقنية.'" },
+    { q: "ما خبرتك في أنظمة كاميرات المراقبة CCTV؟", a: "لدي خبرة عملية في تركيب كاميرات IP وتناظرية عالية الدقة (AHD/TVI). في جانب IP: أهيّئ أجهزة NVR (Hikvision، Dahua)، أعدّ مفاتيح PoE مع VLANs لعزل حركة الكاميرات، أستخدم ONVIF وRTSP لتوافق الماركات المختلطة، وأحسب متطلبات التخزين باستخدام ترميز H.265. أعرف أيضاً كيفية اختيار البُعد البؤري للعدسات — 2.8مم للداخلي الواسع، 4مم للقياسي، 6مم للمسافة المتوسطة، والمتغير للتغطية المرنة.", tip: "اذكر دائماً توفير التخزين بين H.265 وH.264. المحاورون يحبون هذا — يثبت أنك تفكر في التكلفة والكفاءة." },
+    { q: "اشرح كيف تعمل أنظمة التحكم بالدخول.", a: "لنظام التحكم بالدخول عدة مكونات رئيسية: وحدة التحكم (HID، ZKTeco InBio) وهي الدماغ؛ قارئات البطاقات على الباب باستخدام بروتوكول Wiegand أو OSDP — أفضل OSDP للتركيبات الجديدة لأنه مشفر بـ AES-128 وثنائي الاتجاه، على عكس Wiegand غير المشفر؛ الأقفال الكهربائية — إما أقفال مغناطيسية Fail-Safe (تنفتح عند انقطاع الكهرباء) أو لواقط كهربائية؛ حساسات الأبواب وأزرار الخروج (REX). أستخدم طبولوجيا النجمة في التوصيل.", tip: "اذكر تكامل إنذار الحريق — هذا يثبت الوعي بالسلامة ويُعجب المحاورين في كل مرة." },
+    { q: "ما معرفتك بالشبكات والـ VLAN؟", a: "أصمم وأهيّئ الشبكات باستخدام البنية ثلاثية الطبقات: طبقة الوصول (مفاتيح PoE لكل طابق)، طبقة التوزيع (وصلات رفع بالألياف 1/10Gbps)، والطبقة الأساسية (سيرفر NVR والموجه). لأنظمة الأمن، أستخدم دائماً VLANs منفصلة: VLAN 20 للكاميرات، VLAN 30 للتحكم بالدخول، VLAN 40 للحضور. التوجيه بين VLANs يُتحكم به بـ ACL حتى لا يصل موظفو الشركة لبث الكاميرات.", tip: "اذكر حساب ميزانية PoE: إجمالي استهلاك الأجهزة × 1.2 = الحد الأدنى لميزانية PoE. يثبت تفكيرك الكمي." },
+    { q: "ما خبرتك بالألياف الضوئية؟", a: "في شركة النيل الأزرق، عملت يومياً مع تركيبات الألياف اللاسلكية — ركّبت وضبطت جسور Ubiquiti AirMAX النقطة إلى نقطة، هيّأتها كـ AP وStation، واستخدمت أداة المحاذاة airOS لتحقيق مستويات إشارة أعلى من -60dBm. أفرّق بين الألياف أحادية الوضع (SMF، غلاف أصفر، قلب 9μm، مدى 10كم+) والمتعددة (MMF، غلاف برتقالي، 50μm، 550م). أعرف إنهاء ODF والفرق بين اللحام الانصهاري (أقل خسارة) واللحام الميكانيكي.", tip: "عند السؤال عن الألياف، اذكر دائماً اختبار OTDR — يثبت أنك لا تخمن بل تتحقق بالأجهزة." },
+    { q: "كيف تحسب قائمة المواد BOQ لمشروع؟", a: "أبدأ بمسح ميداني ومخطط الطابق. ثم أحسب: كميات الكابلات (عدد الكاميرات × متوسط مسافة التوصيل + 20% هدر)، منافذ مفتاح PoE وميزانيته (إجمالي استهلاك الكاميرات × 1.2)، تخزين NVR (معدل البت × الكاميرات × الساعات × الأيام ÷ 8 × 3600 = بايت)، عدد لوحات وحدات التحكم (لوحة لكل 4-8 أبواب)، ومزودات الطاقة لكل مجموعة. ثم أعد قائمة المواد في Excel.", tip: "أظهر المعادلة بالأرقام: 10 كاميرات × 4Mbps × 24ساعة × 30 يوم = 12.96TB خام. مع H.265 = 6.5TB. هذه الدقة تُعجب المحاورين التقنيين." },
+    { q: "ما خبرتك في أنظمة الحضور البيومترية؟", a: "ركّبت أجهزة ZKTeco للبصمة والتعرف على الوجه. للتركيب: أثبّت أجهزة الوجه على ارتفاع 130-150سم، أوصّل عبر TCP/IP بـ IP ثابت، أفتح المنفذ 4370 لبرنامج ZKBioTime، أسجّل الموظفين (3 عينات بصمة كحد أدنى)، وأضبط مزامنة NTP الزمنية — وهي حيوية لدقة سجلات الحضور. أفرّق بين التحقق 1:1 (سريع) والتعريف 1:N (يبحث في قاعدة البيانات كاملة).", tip: "اذكر دائماً مزامنة NTP — كثير من المهندسين ينسون هذا وتصبح السجلات خاطئة. ذكره يثبت خبرة ميدانية حقيقية." },
+    { q: "صف مشكلة تقنية صعبة قمت بحلها.", a: "في مشروع كاميرات مراقبة لمكتب بـ 3 طوابق في الرياض، كانت كاميرات الطابق الثاني تنقطع بشكل متقطع. بعد التحقيق، وجدت أن مفتاح PoE مثقل — 16 كاميرا تستهلك 12W لكل منها = 192W إجمالي لكن المفتاح لديه ميزانية 195W فقط بدون هامش. الحل: أعدت توزيع الكاميرات على مفتاحين، أضفت مزود طاقة مخصص لكاميرات PTZ، وفعّلت QoS لإعطاء الأولوية لحركة الفيديو. النتيجة: صفر انقطاعات منذ النشر.", tip: "استخدم نموذج STAR: الموقف، المهمة، الإجراء، النتيجة. اختم دائماً بما تعلمته — يثبت عقلية النمو." },
+  ]
+};
+
+function renderQA() {
+  const container = document.getElementById('qa-container');
+  const data = qaData[lang];
+  container.innerHTML = data.map((item, i) => `
+    <div class="qa-card" id="qa-${i}">
+      <div class="qa-header" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q${i+1}</span>
+        <span class="qa-q-text">${item.q}</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-answer">${item.a}</div>
+        <div class="qa-tip">💡 ${lang === 'ar' ? 'نصيحة: ' : 'Tip: '}${item.tip}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── STORAGE CALCULATOR ──
+function calcStorage() {
+  const cams = parseFloat(document.getElementById('calc-cams')?.value || 10);
+  const br = parseFloat(document.getElementById('calc-bitrate')?.value || 4);
+  const days = parseFloat(document.getElementById('calc-days')?.value || 30);
+  if (!cams || !br || !days) return;
+  const rawGB = (br * cams * 3600 * 24 * days) / 8 / 1e9;
+  const h265 = rawGB * 0.5;
+  const final = h265 * 1.2;
+  const hdds = Math.ceil(final / 8);
+  const fmt = v => v >= 1000 ? (v/1000).toFixed(1) + ' TB' : v.toFixed(0) + ' GB';
+  document.getElementById('calc-h264').textContent = fmt(rawGB * 1000);
+  document.getElementById('calc-h265').textContent = fmt(h265 * 1000);
+  document.getElementById('calc-final').textContent = fmt(final * 1000);
+  document.getElementById('calc-hdds').textContent = hdds + '× 8TB';
+}
+
+// ── ACTIVE NAV ON SCROLL ──
+window.addEventListener('scroll', () => {
+  const sections = ['hero','interview','skills','experience','cctv','access','attendance','network','fiber'];
+  const links = document.querySelectorAll('.nav-link');
+  let cur = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) cur = id;
+  });
+  links.forEach((l, i) => {
+    l.classList.remove('active');
+    if (sections[i] === cur) l.classList.add('active');
+  });
+});
+
+// ── INIT ──
+renderQA();
+calcStorage();
+</script>
+</body>
+</html>
